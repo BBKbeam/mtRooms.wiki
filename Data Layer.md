@@ -30,7 +30,7 @@ Data transfer object that contains the session access level of a user (`ADMIN`, 
 Used for user access to the data layer. A session token id which is validated when the methods are called must be provided.
 Queries are only executed if that token id is valid.
 
-``` java
+```Java
 boolean pushToDB(String session_id, String query) throws DbQueryException, SessionExpiredException, SessionInvalidException;
 ObjectTable pullFromDB(String session_id, String query) throws DbQueryException, SessionExpiredException, SessionInvalidException;
 ```
@@ -41,7 +41,7 @@ ObjectTable pullFromDB(String session_id, String query) throws DbQueryException,
 
 Used for administrative access to the data layer enabling complete access to the database and user session related actions.
 
-``` java
+```Java
 void checkValidity(String session_id, Date session_expiry) throws SessionExpiredException, SessionCorruptedException, SessionInvalidException;
 SessionType getSessionType(String session_id) throws SessionInvalidException;
 Integer getSessionAccountID(String session_id) throws SessionInvalidException;
@@ -60,7 +60,7 @@ This component is used to spool up the data layer and a connection to a database
 If the file doesn't exist a new one is created with its tables. Otherwise it just opens up a connection.
 Running instances for the `ReservationDbAccess` and `UserAccDbAccess` can then be accessed with the getters.
 
-```java
+```Java
 void init(String database) throws DbBootstrapException;
 IUserAccDbAccess getUserAccDbAccess() throws DbBootstrapException;
 IReservationDbAccess getReservationDbAccess() throws DbBootstrapException;
@@ -74,7 +74,7 @@ Static component to convert UTC timestamp strings from the database to a Java lo
 This helps standardise the schedule times regardless of the timezone the application may be running in. It is used throughout the application.
 
 e.g.:
-``` java
+```Java
 Date date = TimestampConverter.getDateObject("2018-03-07 14:00:00");
 String utc = TimestampConverter.getUTCTimestampString(date);
 ```

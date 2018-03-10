@@ -29,7 +29,7 @@ See [Data Layer](Data%20Layer.md).
 
 Used to login/logout users and get session tokens. Also for checking current access rights against a minimum session type. 
 
-```java
+```Java
 Token login(String username, String password) throws AuthenticationFailureException;
 void logout(Token session_token) throws SessionInvalidException;
 
@@ -43,7 +43,7 @@ boolean hasValidAccessRights(Token session_token, SessionType user_session_type)
 Used to manage user accounts for the application and do basic maintenance in the database.
 Requires a valid session Token to access.
 
-```java
+```Java
 void createNewAccount(Token admin_token, SessionType account_type, String username, String password) throws SessionInvalidException, SessionExpiredException, SessionCorruptedException, AccountExistenceException, RuntimeException;
 void updateAccountPassword(Token admin_token, Integer account_id, String password) throws SessionInvalidException, SessionExpiredException, SessionCorruptedException, AccountExistenceException, AccountOverrideException, RuntimeException;
 void activateAccount(Token admin_token, Integer account_id) throws SessionInvalidException, SessionExpiredException, SessionCorruptedException, AccountExistenceException, AccountOverrideException, RuntimeException;
