@@ -1,6 +1,6 @@
 # Menu
 * [[Home]]
-* [[Architecture|techdocs/Architecture.md]]
+* [[Architecture]]
 * Component descriptions
-    * [[Admin|techdocs/Admin.md]]
-    * [[Data layer|techdocs/data-layer.md]]
+    * [[Admin]]
+    * [[Data Layer]]
