@@ -1,5 +1,5 @@
 # Menu
-* [[Home|https://github.com/myproject/wiki/Home.md]]
+* [[Home|https://github.com/BBKbeam/mtRooms/wiki/Home.md]]
 * [[Architecture|https://github.com/BBKbeam/mtRooms/wiki/techdocs/Architecture.md]]
 * Component descriptions
     * [[Admin|https://github.com/BBKbeam/mtRooms/wiki/techdocs/Admin.md]]
