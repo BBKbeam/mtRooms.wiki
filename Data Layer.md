@@ -2,7 +2,46 @@
 
 The data layer, `mtRooms.db`, provides all I/O access to the database file for the rest of the application.
 
-[[pics/data_layer.png|alt=Data Layer]]
+@startuml
+skinparam linetype polyline
+skinparam package {
+    backgroundColor lightgrey
+}
+
+frame "Data Layer" #purple {
+    package "db" {
+        component ReservationDbAccessSystem #white {
+            package "database" {
+                database SQLiteDB as DB
+                IReservationDB -- [Database]
+                IUserAccDB -- [Database]
+                IReservationDB ..> IDatabase
+                IUserAccDB ..> IDatabase
+                IDatabaseBuilder -- [DatabaseBuilder]
+                IDatabaseChecker -- [DatabaseChecker]
+
+                [Database] -down- DB
+                [Database] --( IDatabaseBuilder
+                [Database] --( IDatabaseChecker
+            }
+            package "session" {
+                [<u>:SessionTracker] as SessionTracker
+                ICurrentSessions -- [SessionTracker]
+            }
+            IReservationDbAccess -- [ReservationDbAccess]
+            IUserAccDbAccess -- [UserAccDbAccess]
+            IDatabaseSystemBootstrap -- [DbSystemBootstrap]
+
+            DbSystemBootstrap *-left- ReservationDbAccess
+            DbSystemBootstrap *-right- UserAccDbAccess
+            ReservationDbAccess --( ICurrentSessions
+            ReservationDbAccess --( IReservationDB
+            UserAccDbAccess --( IUserAccDB
+            UserAccDbAccess --( ICurrentSessions
+        }
+    }
+}
+@enduml
 
 ## Layer Interfaces
 
