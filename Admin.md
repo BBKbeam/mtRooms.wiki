@@ -2,7 +2,7 @@
 
 The admin component provides all access and user administration for the application.
 
-[[https://github.com/BBKbeam/mtRooms/blob/master/docs/uml/architecture/admin.png|alt=Logic Layer : Admin]]
+[[pics/admin.png|alt=Logic Layer : Admin]]
 
 ## Component Interfaces
 

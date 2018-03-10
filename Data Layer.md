@@ -2,7 +2,7 @@
 
 The data layer, `mtRooms.db`, provides all I/O access to the database file for the rest of the application.
 
-[[https://github.com/BBKbeam/mtRooms/blob/master/docs/uml/architecture/data_layer.png|alt=Data Layer]]
+[[pics/data_layer.png|alt=Data Layer]]
 
 ## Layer Interfaces
 
