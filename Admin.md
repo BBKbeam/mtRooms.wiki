@@ -19,7 +19,7 @@ Used to authenticate user requests in the application across layers.
 
 `eadjlib.datastructure.ObjectTable`
 
-See [Data Layer](Data Layer.md).
+See [[Data Layer]].
 
 ### IAuthenticationSystem
 
