@@ -1,6 +1,4 @@
-[[_TOC_]]
-
-# Data Layer
+`mtRooms.db`
 
 The data layer, `mtRooms.db`, provides all I/O access to the database file for the rest of the application.
 

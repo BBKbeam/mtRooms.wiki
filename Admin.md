@@ -1,7 +1,3 @@
-[[_TOC_]]
-
-# Administration
-
 `mtRooms.admin`
 
 The admin component provides all access and user administration for the application.
