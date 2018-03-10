@@ -6,7 +6,7 @@ The admin component provides all access and user administration for the applicat
 
 [[https://github.com/BBKbeam/mtRooms/blob/master/docs/uml/architecture/admin.png|alt=Logic Layer : Admin]]
 
-## Front interfaces
+## Component Interfaces
 
 ### Return Objects
 
@@ -27,7 +27,7 @@ See [Data Layer](Data%20Layer.md).
 
 `mtRooms.admin.authentication.IAuthenticationSystem`
 
-Used to login/logout users and check current access rights against a minimum session type. 
+Used to login/logout users and get session tokens. Also for checking current access rights against a minimum session type. 
 
 ```java
 Token login(String username, String password) throws AuthenticationFailureException;
@@ -41,6 +41,7 @@ boolean hasValidAccessRights(Token session_token, SessionType user_session_type)
 `mtRooms.admin.administration.IAdminSession`
 
 Used to manage user accounts for the application and do basic maintenance in the database.
+Requires a valid session Token to access.
 
 ```java
 void createNewAccount(Token admin_token, SessionType account_type, String username, String password) throws SessionInvalidException, SessionExpiredException, SessionCorruptedException, AccountExistenceException, RuntimeException;
@@ -87,7 +88,7 @@ Takes care of all the user authentication side of admin. Implements  `IAuthentic
 
 `mtRooms.admin.administration.ReservationDbMaintanance`
 
-Provides database 'vaccuming' methods for both the user account and reservation tables.
+Provides database 'vacuuming' methods for both the user account and reservation tables.
 
 ### UserAccAdministration
 
