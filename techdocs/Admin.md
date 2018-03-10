@@ -1,4 +1,6 @@
- # Administration
+[[_TOC_]]
+
+# Administration
 
 `mtRooms.admin`
 

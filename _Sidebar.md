@@ -1,5 +1,5 @@
 # Menu
-* [[Home|Home.md]]
+* [[Home]]
 * [[Architecture|techdocs/Architecture.md]]
 * Component descriptions
     * [[Admin|techdocs/Admin.md]]
